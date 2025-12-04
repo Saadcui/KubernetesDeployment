@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubernetesapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kubernetesapp
+  template:
+    metadata:
+      labels:
+        app: kubernetesapp
+    spec:
+      containers:
+      - name: kubernetesapp
+        image: kubernetesapp:v1
+        ports:
+        - containerPort: 8080
